@@ -1,0 +1,25 @@
+choco install kubernetes-cli
+    kubectl version --client
+choco install minikube
+
+minikube start --driver=docker
+minikube status
+kubectl get nodes
+
+kubectl apply -f nginx-pod.yaml
+
+kubectl get pods
+kubectl port-forward pod/nginx-pod 8080:80  or 9090:80
+
+kubectl create deployment my-nginx --image=nginx
+kubectl get deployments
+kubectl get pods -l app=my-nginx
+
+kubectl scale deployment my-nginx --replicas=3
+kubectl get pods
+
+kubectl set image deployment/my-nginx nginx=nginx:1.25
+kubectl rollout status deployment/my-nginx  or kubectl rollout undo deployment/my-nginx
+
+kubectl expose deployment my-nginx --type=NodePort --port=80
+minikube service my-nginx --url
